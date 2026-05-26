@@ -26,7 +26,7 @@ class VideoRecorder(threading.Thread):
             self.start_time = utc_timestamp()
             self.output_dir = create_output_dir(self.base_dir, self.start_time)
 
-            self.cap = cv2.VideoCapture(self.device_index)
+            self.cap = cv2.VideoCapture(self.device_index, cv2.CAP_DSHOW)
             if not self.cap.isOpened():
                 self.error = f"No se pudo abrir la cámara {self.device_index}"
                 self.running = False

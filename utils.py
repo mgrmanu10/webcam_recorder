@@ -2,15 +2,29 @@ import os
 from datetime import datetime, timezone
 
 
+def _get_device_names():
+    try:
+        from pygrabber.dshow_graph import FilterGraph
+
+        graph = FilterGraph()
+        return graph.get_input_devices()
+    except ImportError:
+        return []
+
+
 def enumerate_cameras(max_index=10):
     import cv2
 
+    names = _get_device_names()
+
     cameras = {}
     for i in range(max_index):
-        cap = cv2.VideoCapture(i)
+        cap = cv2.VideoCapture(i, cv2.CAP_DSHOW)
         if cap.isOpened():
-            cameras[i] = f"Camera {i}"
+            label = names[i] if i < len(names) else f"Camera {i}"
+            cameras[i] = label
             cap.release()
+
     return cameras
 
 
